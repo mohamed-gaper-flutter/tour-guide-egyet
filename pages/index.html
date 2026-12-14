@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اكتشف مصر | رحلاتنا السياحية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #3d1e32;
+      --purple-2: #7A2C8C;
+      --purple-dark: #45114F;
+      --gold: #D9A441;
+      --cream: #FDF3F2;
+      --line: #F0DCDE;
+      --ink: #4A2A50;
+      --muted: #8B6E90;
+      --soft: #6B4E71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, #F7F1FA 0%, #FBF3F2 55%, #F6EEF7 100%);
+      min-height: 100vh;
+      padding: 16px 0 26px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 9px 16px;
+      box-shadow: 0 6px 18px rgba(70, 25, 80, .09);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: none
+    }
+
+    .brand .mark {
+      width: 44px;
+      height: 40px;
+      flex: none
+    }
+
+    .brand .name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1.15;
+      letter-spacing: -.2px;
+    }
+
+    .brand .tag {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #9B7FA2;
+      margin-top: 1px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 6px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #5B3F63;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: .15s;
+    }
+
+    .nav a:hover {
+      background: #F5EAF7;
+      color: var(--purple)
+    }
+
+    .nav a.active {
+      background: linear-gradient(135deg, var(--purple-2), var(--purple));
+      color: #fff;
+      box-shadow: 0 5px 12px rgba(92, 26, 105, .28);
+    }
+
+    .search {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      border-radius: 50%;
+      color: var(--purple);
+      cursor: pointer;
+    }
+
+    .search:hover {
+      background: #F5EAF7
+    }
+
+    .search svg {
+      width: 19px;
+      height: 19px
+    }
+
+
+    .hero {
+      position: relative;
+      margin-top: 14px;
+      height: 262px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-color: #C9A7C9;
+      background-image:
+        linear-gradient(270deg, rgba(255, 251, 247, .95) 0%, rgba(255, 247, 242, .78) 20%, rgba(255, 242, 237, .22) 46%, rgba(255, 240, 235, 0) 60%),
+        url("../assets/images/hero.jpeg"),
+        linear-gradient(160deg, #8E7BC0 0%, #C79FC2 42%, #F6CBA4 100%);
+      background-size: cover, cover, cover;
+      background-position: center center, center 44%, center;
+      box-shadow: 0 10px 24px rgba(70, 25, 80, .14);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      right: 36px;
+      transform: translateY(-50%);
+      text-align: right;
+      max-width: 56%;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--purple);
+      letter-spacing: -.5px;
+      line-height: 1.25;
+      text-shadow: 0 1px 10px rgba(255, 255, 255, .65);
+    }
+
+    .hero-text .accent {
+      width: 96px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--purple), rgba(217, 164, 65, .9));
+      margin: 8px 0 10px auto;
+    }
+
+    .hero-text p {
+      font-size: 15px;
+      font-weight: 600;
+      color: #6B2A78;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, .7);
+    }
+
+
+    .tours {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .tour {
+      display: flex;
+      align-items: stretch;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 9px;
+      box-shadow: 0 8px 20px rgba(70, 25, 80, .10);
+      transition: transform .16s, box-shadow .16s;
+    }
+
+    .tour:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(70, 25, 80, .15)
+    }
+
+    .media {
+      position: relative;
+      width: 45%;
+      flex: none;
+      min-height: 170px;
+    }
+
+    .photo {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      background-size: cover;
+      background-position: center;
+      background-color: #C9A7C9;
+      overflow: hidden;
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(40, 10, 50, 0) 45%, rgba(40, 10, 50, .35) 100%);
+    }
+
+    .book {
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--purple-2), var(--purple));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(69, 17, 79, .35);
+      border: 1px solid rgba(255, 255, 255, .22);
+    }
+
+    .book:hover {
+      background: linear-gradient(135deg, #8A3399, #4E1359)
+    }
+
+    .book svg {
+      width: 13px;
+      height: 13px
+    }
+
+    .body {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 14px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .body h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--purple);
+      line-height: 1.3;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    .row .ico {
+      flex: none;
+      width: 15px;
+      height: 15px;
+      color: var(--purple)
+    }
+
+    .row .ico svg {
+      width: 15px;
+      height: 15px;
+      display: block
+    }
+
+    .row b {
+      font-weight: 800;
+      color: #4E2B55
+    }
+
+    .row.include {
+      align-items: flex-start;
+      padding-inline-start: 21px
+    }
+
+
+    .foot {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #9B7FA2;
+    }
+
+    .foot span {
+      color: var(--purple);
+      font-weight: 800
+    }
+
+
+    @media (max-width:900px) {
+      .hero {
+        height: 200px
+      }
+
+      .hero-text {
+        right: 24px;
+        max-width: 64%
+      }
+
+      .hero-text h1 {
+        font-size: 28px
+      }
+
+      .hero-text p {
+        font-size: 13px
+      }
+
+      .nav a {
+        padding: 6px 10px;
+        font-size: 11.5px
+      }
+
+      .brand .name {
+        font-size: 16px
+      }
+
+      .brand .mark {
+        width: 38px;
+        height: 35px
+      }
+    }
+
+    @media (max-width:760px) {
+      .site-header {
+        gap: 8px;
+        padding: 8px 10px;
+        flex-wrap: wrap;
+        row-gap: 7px
+      }
+
+      .nav {
+        order: 3;
+        width: 100%;
+        flex: none;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 2px
+      }
+
+      .nav a {
+        padding: 5px 7px;
+        font-size: 10.5px
+      }
+
+      .search {
+        order: 2;
+        margin-inline-start: 2px
+      }
+
+      .brand {
+        margin-inline-end: auto
+      }
+
+      .tours {
+        grid-template-columns: 1fr;
+        gap: 14px
+      }
+
+      .tour {
+        flex-direction: column;
+        padding: 9px 9px 12px
+      }
+
+      .media {
+        width: 100%;
+        height: 142px;
+        min-height: 0
+      }
+
+      .body {
+        padding: 12px 4px 6px;
+        gap: 7px
+      }
+
+      .body h2 {
+        font-size: 16.5px
+      }
+
+      .row {
+        font-size: 12.5px
+      }
+
+      .row.include {
+        padding-inline-start: 21px
+      }
+    }
+
+    @media (max-width:420px) {
+      body {
+        padding: 12px 0 20px
+      }
+
+      .shell {
+        padding: 0 12px
+      }
+
+      .hero {
+        height: 172px;
+        border-radius: 15px
+      }
+
+      .hero-text {
+        right: 16px;
+        max-width: 74%
+      }
+
+      .hero-text h1 {
+        font-size: 23px
+      }
+
+      .hero-text p {
+        font-size: 12px
+      }
+
+      .hero-text .accent {
+        width: 70px;
+        margin: 6px 0 7px auto
+      }
+
+      .brand .name {
+        font-size: 15px
+      }
+
+      .brand .tag {
+        font-size: 7.5px
+      }
+
+      .nav a {
+        font-size: 10.5px;
+        padding: 5px 7px
+      }
+
+      .media {
+        height: 132px
+      }
+
+      .book {
+        font-size: 11.5px;
+        padding: 6px 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="shell">
+
+    <!-- ===== الهيدر ===== -->
+    <header class="site-header">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 88 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="pyg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E8BE6A" />
+              <stop offset="1" stop-color="#C9932F" />
+            </linearGradient>
+            <linearGradient id="cml" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7A2C8C" />
+              <stop offset="1" stop-color="#45114F" />
+            </linearGradient>
+          </defs>
+          <circle cx="52" cy="20" r="9" fill="url(#pyg)" opacity=".85" />
+          <polygon points="10,52 58,52 34,12" fill="url(#pyg)" />
+          <polygon points="40,52 80,52 60,22" fill="url(#pyg)" opacity=".8" />
+
+          <g fill="url(#cml)">
+            <ellipse cx="44" cy="58" rx="14" ry="7" />
+            <path d="M34 54c2-6 6-8 10-8s8 2 10 8Z" />
+            <path d="M55 54c2-2 3-5 4-8 1-2 3-3 4-2 1 1 0 3-1 4-1 2-2 5-2 7Z" />
+            <rect x="31" y="62" width="3.4" height="10" rx="1.6" />
+            <rect x="38" y="63" width="3.4" height="9" rx="1.6" />
+            <rect x="48" y="63" width="3.4" height="9" rx="1.6" />
+            <rect x="54" y="62" width="3.4" height="10" rx="1.6" />
+          </g>
+        </svg>
+        <div>
+          <div class="name">اكتشف مصر</div>
+          <div class="tag">سافر .. اكتشف .. استمتع</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../pages/index.html" class="active">الرحلات</a>
+        <a href="../pages/schedules.html">المواعيد والأسعار</a>
+        <a href="../pages/booking_contect.html">الحجز والتواصل</a>
+      </nav>
+
+      <button class="search" type="button" aria-label="بحث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+      </button>
+    </header>
+
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>رحلاتنا السياحية</h1>
+        <div class="accent"></div>
+        <p>اختر رحلتك واستمتع بتجربة لا تُنسى</p>
+      </div>
+    </section>
+
+
+    <main class="tours">
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة أسوان - النيل والفلوكة"
+            style="background-image:url('../assets/images/aswan.jpeg'),linear-gradient(140deg,#8FB6D8,#5C7FA8 60%,#2F4A6B);background-position:20% center,center">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة أسوان</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>3 أيام / 2 ليلة</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>3500 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: إقامة + تنقلات + جولات</span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة سيوة - واحة في الصحراء"
+            style="background-image:url('../assets/images/siwa.jpeg'),linear-gradient(140deg,#E7C98F,#D9A75E 55%,#A9793A);background-position:center 78%,center">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة سيوة</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>3 أيام / 2 ليلة</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>3200 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: إقامة + جولات سفاري</span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة دهب - شاطئ البحر الأحمر"
+            style="background-image:url('../assets/images/dahab.jpeg'),linear-gradient(140deg,#9FD3D8,#4E9FB0 55%,#1F5E77)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة دهب</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>4 أيام / 3 ليالي</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>2800 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: إقامة + رحلات بحرية</span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة الأقصر - معبد الكرنك"
+            style="background-image:url('../assets/images/luxor.jpeg'),linear-gradient(140deg,#E3C69A,#C79A63 55%,#8A6134)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة الأقصر</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>يوم واحد</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>1200 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: نقل + دليل سياحي + جولة معبد</span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة شرم الشيخ"
+            style="background-image:url('../assets/images/sharm.jpeg'),linear-gradient(140deg,#E3C69A,#C79A63 55%,#8A6134)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة شرم الشيخ</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>يومان </b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>4800 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: نقل + دليل سياحي </span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة طابا"
+            style="background-image:url('../assets/images/taba.jpeg'),linear-gradient(140deg,#E3C69A,#C79A63 55%,#8A6134)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة طابا</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>خمسة ايام/اربعة ليالي</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>3400 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: نقل + دليل سياحي + جولات بحرية+ سفاري</span></div>
+        </div>
+      </article>
+
+
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة نويبع"
+            style="background-image:url('../assets/images/nuweiba.jpeg'),linear-gradient(140deg,#E3C69A,#C79A63 55%,#8A6134)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة نويبع</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>يوم واحد</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>2950 جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: نقل + مخيمات بدوية+اكواخ شاطئية</span></div>
+        </div>
+      </article>
+
+      <article class="tour">
+        <div class="media">
+          <div class="photo" role="img" aria-label="رحلة سانت كاترين"
+            style="background-image:url('../assets/images/saint-catherin.jpeg'),linear-gradient(140deg,#E3C69A,#C79A63 55%,#8A6134)">
+          </div>
+          <a class="book" href="../pages/booking_contect.html">
+            <span>احجز الآن</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 6 8 12l6 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="body">
+          <h2>رحلة سانت كاترين</h2>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round">
+                <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
+                <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" />
+              </svg></span>
+            <span>المدة: <b>يوم واحد</b></span>
+          </div>
+          <div class="row">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.5 12.6 12.6 20.5a2 2 0 0 1-2.8 0l-6.3-6.3a2 2 0 0 1-.6-1.4V5.6A2 2 0 0 1 5 3.6h7.2a2 2 0 0 1 1.4.6l6.9 6.9a1 1 0 0 1 0 1.5Z" />
+                <circle cx="8" cy="8" r="1.5" />
+              </svg></span>
+            <span>السعر: <b>1850جنيه</b></span>
+          </div>
+          <div class="row include"><span>تشمل: نقل + دليل سياحي</span></div>
+        </div>
+      </article>
+
+
+    </main>
+
+    <p class="foot"><span>اكتشف مصر</span> — جميع الأسعار للفرد وتختلف حسب الموسم</p>
+  </div>
+
+</body>
+
+</html>

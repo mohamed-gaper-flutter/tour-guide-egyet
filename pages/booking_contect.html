@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اكتشف مصر | الحجز والتواصل</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="../css/booking_contect.css">
+</head>
+<body>
+
+<header>
+    <h2><i class="fa-solid fa-ankh"></i> اكتشف مصر</h2>
+    <nav>
+        <a href="../index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+        <a href="../pages/index.html"><i class="fa-solid fa-map-location-dot"></i> الرحلات</a>
+        <a href="../pages/schedules.html"><i class="fa-solid fa-tags"></i> الأسعار</a>
+        <a href="../pages/booking_contect.html" class="active"><i class="fa-solid fa-calendar-check"></i> الحجز والتواصل</a>
+    </nav>
+</header>
+
+<main class="page">
+
+    <!-- كارت الصورة -->
+    <div class="photo">
+        <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=80" alt="معبد مصري أثري">
+        <div class="photo-caption">
+            <span><i class="fa-solid fa-landmark"></i> معبد الكرنك - الأقصر</span>
+        </div>
+    </div>
+
+    <!-- كارت التواصل -->
+    <div class="card contact-card">
+        <div>
+            <h2><i class="fa-solid fa-headset"></i> تواصل معنا</h2>
+            <p class="subtitle">نحن هنا لمساعدتك في اختيار وتنظيم رحلتك القادمة بكل سهولة.</p>
+            <p class="location"><i class="fa-solid fa-location-dot"></i> اكتشف أجمل المعالم السياحية في مصر</p>
+        </div>
+
+        <div class="social">
+            <a href="https://wa.me/201102941210" target="_blank" class="whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> واتساب
+            </a>
+            <a href="tel:01102941210" class="phone">
+                <i class="fa-solid fa-phone"></i> اتصال مباشر
+            </a>
+            <a href="mailto:info@example.com" class="email">
+                <i class="fa-solid fa-envelope"></i> البريد الإلكتروني
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" class="instagram">
+                <i class="fa-brands fa-instagram"></i> إنستجرام
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" class="facebook">
+                <i class="fa-brands fa-facebook-f"></i> فيسبوك
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" class="youtube">
+                <i class="fa-brands fa-youtube"></i> يوتيوب
+            </a>
+        </div>
+
+        <h3>اكتشف مصر.. متعة أسهل <i class="fa-solid fa-compass"></i></h3>
+    </div>
+
+    <!-- كارت الحجز -->
+    <div class="card booking-card">
+        <h2><i class="fa-solid fa-plane-departure"></i> احجز رحلتك الآن</h2>
+        <form>
+            <div class="input-group">
+                <i class="fa-solid fa-map-pin"></i>
+                <select required>
+                    <option value="" disabled selected>اختر الوجهة السياحية</option>
+                    <option value="luxor">الأقصر (معابد وتاريخ)</option>
+                    <option value="aswan">أسوان (رحلات نيلية)</option>
+                    <option value="dahab">دهب (بحر ومغامرات)</option>
+                    <option value="siwa">واحة سيوة (سفاري واستجمام)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="الاسم بالكامل" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <input type="tel" placeholder="رقم الهاتف (مثال: 01102941210)" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-at"></i>
+                <input type="email" placeholder="البريد الإلكتروني" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-regular fa-calendar"></i>
+                <input type="date" required>
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-paper-plane"></i> تأكيد وإرسال الحجز
+            </button>
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

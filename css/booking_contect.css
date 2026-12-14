@@ -1,0 +1,284 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    direction: rtl;
+    font-family: 'Cairo', Arial, sans-serif;
+    background-color: #f3efee;
+    color: #54234f;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* القائمة العلوية */
+header {
+    background: #fff7f1;
+    padding: 16px 25px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(84, 35, 79, 0.06);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header h2 i {
+    color: #d16b91;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #54234f;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #f3e2e8;
+    color: #64245d;
+}
+
+/* تقسيم الصفحة */
+.page {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 22px auto 0;
+    align-items: stretch;
+}
+
+/* الصورة والكروت */
+.photo, .card {
+    background: #fff7f1;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(84, 35, 79, 0.07);
+    overflow: hidden;
+}
+
+.photo {
+    position: relative;
+    min-height: 440px;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.photo:hover img {
+    transform: scale(1.04);
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(45, 16, 42, 0.85));
+    color: #fff;
+    padding: 20px 15px 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.photo-caption i {
+    margin-left: 6px;
+    color: #f6b3c9;
+}
+
+.card {
+    padding: 25px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    color: #64245d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.subtitle {
+    color: #754a70;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.location {
+    font-weight: 600;
+    background: #f8ece6;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.location i {
+    color: #d16b91;
+}
+
+/* أزرار التواصل الاجتماعي */
+.social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #ead8d2;
+    color: #64245d;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.social a i {
+    font-size: 18px;
+}
+
+/* ألوان مميزة لأيقونات السوشيال ميديا */
+.social a.whatsapp i { color: #25D366; }
+.social a.instagram i { color: #E4405F; }
+.social a.facebook i { color: #1877F2; }
+.social a.youtube i { color: #FF0000; }
+
+.social a:hover {
+    background: #64245d;
+    color: #ffffff;
+    border-color: #64245d;
+    transform: translateY(-2px);
+}
+
+.social a:hover i {
+    color: #ffffff;
+}
+
+.contact-card h3 {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #d16b91;
+}
+
+/* خانات الحجز مع الأيقونات بداخلها */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group i {
+    position: absolute;
+    right: 14px;
+    color: #9e6b98;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 38px 12px 14px;
+    border: 1.5px solid #e5d5d0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #54234f;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #64245d;
+    box-shadow: 0 0 0 3px rgba(100, 36, 93, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 13px 14px;
+    background: #64245d;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+button:hover {
+    background: #d16b91;
+    transform: translateY(-2px);
+}
+
+/* التجاوب مع الشاشات المتوسطة والموبايل */
+@media (max-width: 900px) {
+    .page {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        min-height: 260px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
